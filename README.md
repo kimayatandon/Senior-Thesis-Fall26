@@ -7,5 +7,3 @@ Senior Thesis submitted to Professor Michael Izbicki of the Mathematical Science
 All football event data used in this project was sourced via the [hudl/statsbombpy](https://github.com/hudl/statsbombpy) Python package.
 
 Data provided by StatsBomb.
-
-![StatsBomb Logo](https://github.com)
