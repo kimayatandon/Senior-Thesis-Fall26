@@ -1,0 +1,98 @@
+\begin{tabular}{lcc}
+\toprule
+Comparison & Success rate $D$ ($r$) & Break-even bar $p^*$ ($r$)\\
+\midrule
+Men vs women & 0.97 & 0.90\\
+Leagues vs tournaments & 0.98 & 0.91\\
+\bottomrule
+\end{tabular}
+\begin{tabular}{llrrrcl}
+\toprule
+Pressure & Zone & Works $D$ (\%) & Needs $p^*$ (\%) & Gap & 95\% range & Verdict\\
+\midrule
+\multirow{7}{*}{Not pressed} & Own box & 65.5 & 19.5 & $+46.1$ & $+38.4$ to $+56.3$ & Go forward\\
+ & Def.\ third centre & 77.9 & 41.3 & $+36.6$ & $+32.2$ to $+40.3$ & Go forward\\
+ & Def.\ third wide & 60.7 & 25.7 & $+35.0$ & $+29.6$ to $+40.0$ & Go forward\\
+ & Middle third & 71.2 & 23.3 & $+48.0$ & $+46.8$ to $+49.1$ & Go forward\\
+ & Final third wide & 54.9 & 48.8 & $+6.1$ & $+4.6$ to $+7.9$ & Judgement call$^{*}$\\
+ & Final third centre & 65.5 & 57.1 & $+8.4$ & $+6.9$ to $+10.1$ & Judgement call$^{*}$\\
+ & Opponent box & 35.7 & 79.2 & $-43.5$ & $-53.4$ to $-35.6$ & Keep it\\
+\midrule
+\multirow{7}{*}{Pressed} & Own box & 48.0 & 0.0$^{\dagger}$ & $+48.0$ & $+47.2$ to $+48.9$ & Go forward (long only)\\
+ & Def.\ third centre & 59.4 & 23.8 & $+35.6$ & $+26.8$ to $+45.2$ & Go forward\\
+ & Def.\ third wide & 48.9 & 12.1 & $+36.8$ & $+28.0$ to $+48.4$ & Go forward\\
+ & Middle third & 55.4 & 21.4 & $+34.0$ & $+31.7$ to $+36.6$ & Go forward\\
+ & Final third wide & 51.8 & 48.5 & $+3.3$ & $-1.4$ to $+7.3$ & Judgement call\\
+ & Final third centre & 55.7 & 55.8 & $-0.1$ & $-3.2$ to $+3.0$ & Judgement call\\
+ & Opponent box & 25.6 & 87.3 & $-61.6$ & $-76.7$ to $-45.0$ & Keep it\\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize $^{*}$ Range above zero, but the verdict changes in the robustness checks.}\\
+\multicolumn{7}{l}{\footnotesize $^{\dagger}$ A safe pass here is worse than a failed forward pass ($B+C<0$), so the bar is zero.}
+\end{tabular}
+\begin{tabular}{L{3.3cm}L{4.6cm}L{4.6cm}L{5.0cm}}
+\toprule
+Assumption & In math & In plain English & How it is handled\\
+\midrule
+A1. Consistency & -- & A forward pass in the data is the kind a coach means & Short and long forward passes checked separately\\
+A2. No hidden choosiness & $\Pr(H{=}1\mid S{=}1,s)=\Pr(H{=}1\mid s)$, i.e.\ $\rho=1$ & In the same zone and pressure, players go forward just as often whether or not the pass would work & If it fails, the true rate is $D/\rho$ (lower); own-half and midfield verdicts flip only if $\rho>1.9$--$2.6$; final third wide (not pressed) at $\rho>1.12$\\
+A3. Overlap & -- & Both choices happen in every situation judged & Situations with fewer than 30 forward passes left blank\\
+A4. Measurement & -- & Pass locations and pressure tags are recorded accurately & Event data only: pressure is yes/no; player positions not observed\\
+A5. Comparable situations & -- & The same zone and pressure mean the same for every team & Tested in SQ3 (men vs women, leagues vs tournaments)\\
+A6. Independent matches & -- & One match does not affect another & Whole matches resampled in the bootstrap\\
+\bottomrule
+\end{tabular}
+\begin{tabular}{lll}
+\toprule
+Choice & Value used & Also tested\\
+\midrule
+Forward pass & Ball moves 10+ units toward goal & --\\
+Passes used & Open play only & --\\
+Time window & 15 seconds & 10 s, 30 s\\
+Shot score $N$ & $+1/-1$ & $+2/-1$, $+1/-2$\\
+Minimum sample & 30 forward passes per situation & --\\
+Pass length & All forward passes & Short only ($\le 30$ units), long only\\
+Bootstrap & 200 resamples of whole matches & --\\
+\bottomrule
+\end{tabular}
+\begin{tabular}{llrrrrrrrc}
+\toprule
+Pressure & Zone & 10 s & \makecell{15 s\\(main)} & 30 s & $+2/-1$ & $+1/-2$ & \makecell{Short\\only} & \makecell{Long\\only} & \makecell{Same\\sign?}\\
+\midrule
+\multirow{7}{*}{Not pressed} & Own box & 38.5 & 46.1 & 21.4 & 64.2 & 31.9 & 1.4 & 48.9 & Yes\\
+ & Def.\ third centre & 39.4 & 36.6 & 19.0 & 50.2 & 23.6 & 11.5 & 56.1 & Yes\\
+ & Def.\ third wide & 36.5 & 35.0 & 7.6 & 46.7 & 22.1 & 12.3 & 35.7 & Yes\\
+ & Middle third & 62.3 & 48.0 & 27.6 & 49.2 & 45.8 & 43.1 & 42.5 & Yes\\
+ & Final third wide & 10.3 & 6.1 & $-0.5$ & 5.9 & 6.5 & $-0.3$ & 7.7 & No\\
+ & Final third centre & 12.1 & 8.4 & 4.7 & 8.0 & 9.2 & 14.1 & $-12.7$ & No\\
+ & Opponent box & $-45.6$ & $-43.5$ & $-41.1$ & $-43.7$ & $-43.1$ & $-33.8$ & $-81.9$ & Yes\\
+\midrule
+\multirow{7}{*}{Pressed} & Own box & 48.0 & 48.0 & 48.0 & 48.0 & 48.0 & $-4.6$ & 37.9 & No\\
+ & Def.\ third centre & 47.8 & 35.6 & 13.6 & 39.4 & 31.3 & 11.0 & 40.6 & Yes\\
+ & Def.\ third wide & 48.9 & 36.8 & 13.5 & 37.0 & 36.6 & 7.7 & 30.5 & Yes\\
+ & Middle third & 43.7 & 34.0 & 18.9 & 33.2 & 35.4 & 33.2 & 29.8 & Yes\\
+ & Final third wide & 6.1 & 3.3 & $-2.7$ & 3.0 & 3.8 & 1.2 & 5.1 & No\\
+ & Final third centre & 2.8 & $-0.1$ & $-0.6$ & $-0.5$ & 0.8 & 3.7 & $-23.4$ & No\\
+ & Opponent box & $-70.8$ & $-61.6$ & $-72.8$ & $-62.0$ & $-61.0$ & $-54.1$ & $-84.1$ & Yes\\
+\bottomrule
+\end{tabular}
+\begin{tabular}{lL{9.2cm}l}
+\toprule
+Symbol & Meaning & Value (whole pitch)\\
+\midrule
+$s$ & Situation: pitch zone and pressure (pressed / not pressed); 14 in total & --\\
+$H$ & Player's choice: $H=1$ forward pass, $H=0$ safe pass & 35.8\% forward\\
+$S$ & Outcome: $S=1$ if the forward pass is (or would be) completed & --\\
+$N$ & Shot score of a pass: $+1$ if the passing team shoots within 15 s, $-1$ if the opponent does, $0$ otherwise & --\\
+$D$ & Success rate: share of forward passes completed (SQ1) & 66.4\%\\
+$\rho$ & Choosiness: how many times more likely players are to go forward when the pass would work ($\rho=1$: none) & 1.15 (illustration)\\
+$A$ & Reward: average $N$ after a completed forward pass (SQ2) & 0.092\\
+$B$ & Cost: average $N$ after a failed forward pass, sign flipped (SQ2) & $-0.005$\\
+$C$ & Safe value: average $N$ after a safe pass (SQ2) & 0.061\\
+Danger$(z)$ & Share of turnovers in zone $z$ followed by an opponent shot within 15 s (SQ2) & 4.7\%\\
+$p^*$ & Break-even bar: success rate a forward pass needs to be worth more than a safe pass, $(B+C)/(A+B)$ & 63.8\%\\
+Gap & $D-p^*$: positive = go forward, negative = keep it & $+2.7$ points\\
+$r$ & Pearson correlation between two groups' values across the 14 situations (SQ3) & 0.90--0.98\\
+$\lambda$ & Weight on an opponent's shot in the robustness checks: $N=\mathbf{1}\{\text{we}\}-\lambda\,\mathbf{1}\{\text{they}\}$ & 1 (main); 0.5, 2\\
+$T$ & Time window for counting shots & 15 s (main); 10, 30 s\\
+\bottomrule
+\end{tabular}
