@@ -4,7 +4,7 @@
 **Kimaya Tandon** · Senior Thesis, Mathematical Sciences · Claremont McKenna College · Fall 2026
 Advisor: Professor Michael Izbicki
 
-**[Read the full thesis (PDF)](Full%20Report%20-%20Thesis.pdf)**
+**[Read the full thesis (PDF)](Full-Report.pdf)**
 
 ---
 
@@ -53,7 +53,7 @@ $$D\,A - (1-D)\,B = C \quad\Longrightarrow\quad p^* = \frac{B + C}{A + B}, \qqua
 A positive gap means **go forward**; a negative gap means **keep the ball**. Uncertainty comes from **200 bootstrap resamples** of whole matches.
 
 **Key assumption (ρ = 1).** In the same zone and under the same pressure, a player's decision to go forward does not depend on whether the pass would succeed:
-$\Pr(H=1 \mid S=1, s) = \Pr(H=1 \mid s)$. In plain words: *players don't systematically pick their moments.* The own-half verdicts hold unless players are about **twice** as likely to go forward when the pass is on (ρ ≈ 1.9–2.6); the final-third verdicts are sensitive (ρ ≈ 1.12), which is why they are treated as judgement calls. Full derivation: Appendix A of the [thesis](Full%20Report%20-%20Thesis.pdf).
+$\Pr(H=1 \mid S=1, s) = \Pr(H=1 \mid s)$. In plain words: *players don't systematically pick their moments.* The own-half verdicts hold unless players are about **twice** as likely to go forward when the pass is on (ρ ≈ 1.9–2.6); the final-third verdicts are sensitive (ρ ≈ 1.12), which is why they are treated as judgement calls. Full derivation: Appendix A of the [thesis](Full-Report.pdf).
 
 ## Results in pictures
 
